@@ -4,6 +4,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ReviewsModule } from './reviews/reviews.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { DocumentsModule } from './documents/documents.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -32,6 +33,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       synchronize: process.env.DB_SYNCHRONIZE === 'true',
     }),
     ReviewsModule,
+    DocumentsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

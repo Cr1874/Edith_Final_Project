@@ -1,0 +1,27 @@
+info:
+  name: 05 Upload Purchase Order
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: http://localhost:3000/documents
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - C:\Users\Conno\OneDrive - National College of Ireland\Documents\Year 4\Final Project\PO-2001.pdf
+        contentType: application/pdf
+      - name: documentType
+        type: text
+        value: PURCHASE_ORDER
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,27 @@
+info:
+  name: 04 Upload Document
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:3000/documents
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - C:\Users\Conno\OneDrive - National College of Ireland\Documents\Year 4\Final Project\Invoice-O2UAUNK6-0001.pdf
+        contentType: application/pdf
+      - name: documentType
+        type: text
+        value: INVOICE
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
