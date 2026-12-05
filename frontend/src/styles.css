@@ -1,1 +1,98 @@
-/* You can add global styles to this file, and also import other style files */
+/* The app's look, in one place. Inspired by venice.inc:
+   white page, serif headings, small grey sans-serif text, near-black pill buttons. */
+:root {
+  --bg: #ffffff;
+  --surface: #f6f5f2;   /* warm off-white, for hover and panels */
+  --line: #e7e5e0;      /* thin divider lines */
+  --text: #18181b;      /* near-black */
+  --muted: #676768;     /* secondary text */
+  --dark: #27272a;      /* buttons and the active tab */
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.page {
+  max-width: 760px;
+  margin: 96px auto;
+  padding: 0 24px;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-weight: 400;         /* regular, not bold: the serif does the work */
+  font-size: 3.5rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0 0 48px;
+}
+
+.message { color: var(--muted); }
+.message.error { color: #b42318; }
+
+/* Tables: no box, just thin lines between rows. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+tbody tr:hover { background: var(--surface); }
+
+/* Small rounded label, used for document type and review status. */
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+}
+
+/* Form controls */
+button {
+  font: inherit;
+  font-size: 13px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dark);
+  color: white;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+button:hover { opacity: 0.85; }
+button:disabled { opacity: 0.5; cursor: default; }
+
+select {
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+  color: var(--text);
+}
