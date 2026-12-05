@@ -1,0 +1,49 @@
+<main class="page">
+  <h1>Documents</h1>
+  <p class="subtitle">Invoices and purchase orders uploaded for review.</p>
+
+  <!-- #fileInput and #typeSelect name the elements so upload() can read them. -->
+  <form class="upload" (submit)="upload($event, fileInput, typeSelect)">
+    <input #fileInput type="file" accept="application/pdf" required aria-label="PDF file" />
+    <select #typeSelect aria-label="Document type">
+      <option value="INVOICE">Invoice</option>
+      <option value="PURCHASE_ORDER">Purchase order</option>
+    </select>
+    <button type="submit" [disabled]="uploading()">
+      {{ uploading() ? 'Uploading…' : 'Upload' }}
+    </button>
+  </form>
+
+  @if (uploadError()) {
+    <p class="message error">{{ uploadError() }}</p>
+  }
+
+  <!-- Check error() before value(): value() throws if the request failed. -->
+  @if (documents.isLoading()) {
+    <p class="message">Loading documents…</p>
+  } @else if (documents.error()) {
+    <p class="message error">Could not load documents. Is the backend running?</p>
+  } @else if (documents.value().length === 0) {
+    <p class="message">No documents uploaded yet.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>File name</th><th>Type</th><th>Size</th><th>Uploaded</th></tr>
+      </thead>
+      <tbody>
+        @for (doc of documents.value(); track doc.id) {
+          <tr>
+            <td>{{ doc.originalName }}</td>
+            <td>
+              <span class="pill">
+                {{ doc.documentType === 'INVOICE' ? 'Invoice' : 'Purchase order' }}
+              </span>
+            </td>
+            <td>{{ formatSize(doc.sizeBytes) }}</td>
+            <td>{{ doc.uploadedAt | date: 'medium' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</main>

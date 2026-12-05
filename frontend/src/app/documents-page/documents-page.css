@@ -1,0 +1,17 @@
+/* The upload form: one row on a soft off-white panel. */
+.upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 40px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.upload input[type='file'] {
+  flex: 1;
+  min-width: 200px;
+  color: var(--muted);
+}
