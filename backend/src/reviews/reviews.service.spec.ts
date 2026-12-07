@@ -17,9 +17,8 @@ describe('ReviewsService', () => {
     // Call the method and check the result.
     const result = await service.findOne(1);
     expect(result).toEqual(review);
-    
   });
-    it('returns all reviews from the repository', async () => {
+  it('returns all reviews from the repository', async () => {
     // Two fake reviews standing in for rows in PostgreSQL.
     const reviews = [
       { id: 1, poNumber: 'PO-1001', status: 'PENDING' },
